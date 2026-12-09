@@ -3,35 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI가 알려주는 직장인 맞춤 1분 뚝딱 다이어트 식단 | 정원준</title>
+  <title>AI가 알려주는 직장인 맞춤 1분 뚝딱 다이어트 식단</title>
+  <meta name="description" content="바쁜 직장인을 위한 불 없이 5분 완성 다이어트 식단! AI 영양사의 1분 숏폼 레시피, 10초 맞춤 식단 추천기, 일일 칼로리 계산기를 바로 이용해 보세요." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #059669;
-      --primary-dark: #065f46;
-      --primary-light: #ecfdf5;
+      --primary-hover: #047857;
+      --primary-dark: #064e3b;
+      --primary-soft: #ecfdf5;
+      --accent: #f59e0b;
       --dark: #0f172a;
       --slate: #475569;
+      --muted: #64748b;
       --border: #e2e8f0;
       --bg: #f8fafc;
       --white: #ffffff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--dark);
-      line-height: 1.7;
+      line-height: 1.65;
     }
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+
+    /* Sticky Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav-links a {
+      color: var(--slate);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
       color: var(--white);
-      padding: 64px 20px 56px;
-      text-align: center;
+      padding: 68px 20px 64px;
     }
-    .badge {
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    }
+    .hero-pill {
       display: inline-block;
       background: rgba(16, 185, 129, 0.2);
       border: 1px solid rgba(52, 211, 153, 0.5);
@@ -42,348 +110,944 @@
       border-radius: 999px;
       margin-bottom: 18px;
     }
-    header h1 {
-      font-size: clamp(26px, 4vw, 40px);
+    .hero h1 {
+      font-size: clamp(28px, 4.2vw, 44px);
       font-weight: 900;
+      line-height: 1.25;
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    header p {
+    .hero h1 span { color: #34d399; }
+    .hero p {
       color: #cbd5e1;
-      max-width: 680px;
-      margin: 0 auto 24px;
       font-size: 16px;
+      margin-bottom: 28px;
+      max-width: 560px;
     }
-    .meta-bar {
+    @media (max-width: 860px) {
+      .hero p { margin: 0 auto 28px; }
+    }
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      font-size: 13px;
-      color: #e2e8f0;
+      gap: 12px;
     }
-    .meta-bar span {
+    @media (max-width: 860px) {
+      .hero-actions { justify-content: center; }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #10b981;
+      color: #022c22;
+    }
+    .btn-primary:hover { background: #34d399; transform: translateY(-1px); }
+    .btn-outline {
       background: rgba(255,255,255,0.1);
-      padding: 6px 14px;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.18); }
+
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card img {
+      width: 110px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+    .hero-card-info { text-align: left; }
+    .hero-card-info .tag {
+      font-size: 12px;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero-card-info h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+    .hero-card-info p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-stats span {
+      background: rgba(16, 185, 129, 0.22);
+      color: #d1fae5;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: 8px;
     }
+
+    /* Container & Sections */
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 64px 20px;
     }
-    .section-title {
-      font-size: 24px;
+    section { scroll-margin-top: 76px; margin-bottom: 72px; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: clamp(22px, 3vw, 30px);
       font-weight: 900;
-      margin-bottom: 8px;
       color: var(--dark);
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      margin-bottom: 8px;
     }
-    .section-title::before {
-      content: "";
-      width: 6px;
-      height: 24px;
-      background: var(--primary);
-      border-radius: 3px;
-    }
-    .section-desc {
+    .sec-desc {
       color: var(--slate);
-      margin-bottom: 24px;
       font-size: 15px;
     }
-    .showcase-grid {
+
+    /* Section 1: Video + Recipe */
+    .shorts-grid {
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 330px 1fr;
       gap: 32px;
       align-items: start;
-      margin-bottom: 56px;
     }
-    @media (max-width: 820px) {
-      .showcase-grid { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .shorts-grid { grid-template-columns: 1fr; }
     }
     .phone-frame {
       background: #0f172a;
-      padding: 14px;
-      border-radius: 32px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
-      margin: 0 auto;
+      padding: 12px;
+      border-radius: 34px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18);
+      max-width: 330px;
       width: 100%;
-      max-width: 340px;
+      margin: 0 auto;
     }
     .phone-frame video {
       width: 100%;
       aspect-ratio: 9 / 16;
-      border-radius: 20px;
+      border-radius: 22px;
       display: block;
       background: #000;
     }
     .card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 28px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      margin-bottom: 22px;
     }
     .card h3 {
       font-size: 19px;
-      font-weight: 700;
+      font-weight: 900;
       margin-bottom: 14px;
-      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .macro-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin: 18px 0;
+      margin: 16px 0 20px;
     }
     @media (max-width: 560px) {
       .macro-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .macro-box {
-      background: var(--primary-light);
-      border-radius: 12px;
+    .macro-item {
+      background: var(--primary-soft);
+      border-radius: 14px;
       padding: 14px 10px;
       text-align: center;
     }
-    .macro-box strong {
+    .macro-item strong {
       display: block;
       font-size: 22px;
-      color: var(--primary-dark);
       font-weight: 900;
+      color: var(--primary-dark);
     }
-    .macro-box span {
-      font-size: 12px;
+    .macro-item span { font-size: 12px; color: var(--slate); font-weight: 600; }
+
+    /* Interactive Checklist */
+    .checklist { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 560px) { .checklist { grid-template-columns: 1fr; } }
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .checklist input:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .checklist label:has(input:checked) {
+      background: var(--primary-soft);
+      border-color: #6ee7b7;
+    }
+    .steps-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .steps-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: #334155;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Section 2: AI Diet Recommender */
+    .recommender-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) { .recommender-grid { grid-template-columns: 1fr; } }
+    .opt-group { margin-bottom: 18px; }
+    .opt-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--slate);
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
     }
-    .gallery-grid {
+    .chip.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+    .rec-result {
+      background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 100%);
+      border: 2px solid #a7f3d0;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rec-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .rec-menu-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .rec-tip {
+      background: var(--white);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
+      margin-top: 16px;
+    }
+
+    /* Section 3: Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 780px) { .calc-grid { grid-template-columns: 1fr; } }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      background: var(--bg);
+    }
+    .calc-output {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .calc-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .calc-box.highlight {
+      background: var(--primary-dark);
+      color: var(--white);
+      border-color: var(--primary-dark);
+    }
+    .calc-box strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .calc-box.highlight strong { color: #6ee7b7; }
+    .calc-box span { font-size: 12px; opacity: 0.85; }
+
+    /* Section 4: Weekly Plan Tabs */
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .day-tab {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--slate);
+    }
+    .day-tab.active {
+      background: var(--dark);
+      color: var(--white);
+      border-color: var(--dark);
+    }
+    .week-panel {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 780px) { .week-panel { grid-template-columns: 1fr; } }
+    .meal-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .meal-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .meal-card h4 { font-size: 17px; font-weight: 900; margin-bottom: 8px; }
+    .meal-card p { font-size: 14px; color: var(--slate); margin-bottom: 12px; }
+    .meal-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Section 5: 4-Cut Visual Story */
+    .story-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      margin-bottom: 56px;
     }
-    @media (max-width: 820px) {
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .gallery-item {
+    @media (max-width: 860px) { .story-grid { grid-template-columns: repeat(2, 1fr); } }
+    .story-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      transition: transform 0.2s ease;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
-    .gallery-item:hover { transform: translateY(-4px); }
-    .gallery-item img {
+    .story-card img {
       width: 100%;
       aspect-ratio: 9 / 16;
       object-fit: cover;
       display: block;
     }
-    .gallery-cap {
-      padding: 12px 14px;
-      font-size: 13px;
-    }
-    .gallery-cap strong {
-      display: block;
-      color: var(--primary-dark);
+    .story-body { padding: 14px; }
+    .story-step {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--primary);
       margin-bottom: 4px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 14px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 12px 14px;
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background: #f1f5f9;
-      font-weight: 700;
-      color: var(--dark);
-      white-space: nowrap;
-    }
-    .prompt-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 16px 18px;
-      border-radius: 12px;
-      font-family: monospace;
-      font-size: 13px;
-      line-height: 1.6;
-      margin: 10px 0 18px;
-      overflow-x: auto;
-    }
-    ul.clean-list {
-      padding-left: 20px;
-      color: #334155;
-      font-size: 15px;
-    }
-    ul.clean-list li { margin-bottom: 10px; }
+    .story-body h4 { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .story-body p { font-size: 13px; color: var(--slate); }
+
     footer {
+      background: var(--dark);
+      color: #94a3b8;
       text-align: center;
-      padding: 32px 20px;
-      color: var(--slate);
+      padding: 36px 20px;
       font-size: 13px;
-      border-top: 1px solid var(--border);
-      background: var(--white);
     }
+    footer strong { color: var(--white); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="badge">AI콘텐츠창작실습 학기말 최종 결과물 · Powered by Google Gemini</div>
-    <h1>AI가 알려주는 직장인 맞춤<br>1분 뚝딱 다이어트 식단</h1>
-    <p>바쁜 2030 직장인을 위해 기획·대본·이미지·영상·웹 퍼블리싱 전 과정을 Google Gemini 단일 통합 파이프라인으로 완성한 9:16 숏폼 콘텐츠 프로젝트입니다.</p>
-    <div class="meta-bar">
-      <span>작성자: 정원준 (인공지능융합학과)</span>
-      <span>담당교수: 이창민 교수</span>
-      <span>도메인: www.mrmarketing.co.kr</span>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo"><span class="logo-dot"></span> 1분 뚝딱 다이어트 식단</a>
+      <ul class="nav-links">
+        <li><a href="#shorts">1분 숏폼 레시피</a></li>
+        <li><a href="#recommender">AI 맞춤 추천</a></li>
+        <li><a href="#calculator">칼로리 계산기</a></li>
+        <li><a href="#weekly">주간 식단표</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-pill">AI 영양사가 제안하는 2030 직장인 전용</div>
+        <h1>바쁜 직장인을 위한<br><span>1분 뚝딱 다이어트 식단</span></h1>
+        <p>오늘도 편의점 도시락으로 점심 때우셨나요? 불 없이 5분 만에 완성하는 고단백·저혈당 식단을 1분 숏폼 레시피와 AI 맞춤 추천기로 바로 시작해 보세요.</p>
+        <div class="hero-actions">
+          <a href="#shorts" class="btn btn-primary">오늘의 1분 레시피 보기</a>
+          <a href="#recommender" class="btn btn-outline">내 맞춤 식단 10초 추천받기</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="images/scene4_poke.jpg" alt="아보카도 연어 포케" />
+        <div class="hero-card-info">
+          <div class="tag">TODAY'S PICK · 5분 컷</div>
+          <h3>아보카도 연어 포케</h3>
+          <p>화기 없이 현미밥 위에 신선한 연어와 아보카도만 올리면 끝!</p>
+          <div class="hero-stats">
+            <span>465 kcal</span>
+            <span>단백질 28g</span>
+            <span>식곤증 Zero</span>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. 영상 쇼케이스 및 식단 요약 -->
-    <h2 class="section-title">최종 숏폼 결과물 &amp; 식단 가이드</h2>
-    <p class="section-desc">9:16 세로형 숏폼 규격으로 제작되었으며, GitHub Pages 업로드 최적화(1MB 미만 경량화)를 적용했습니다.</p>
 
-    <div class="showcase-grid">
-      <div class="phone-frame">
-        <video controls autoplay muted loop playsinline poster="images/scene4_poke.jpg">
-          <source src="video/final_diet_shorts.webm" type="video/webm" />
-          브라우저가 비디오 재생을 지원하지 않습니다.
-        </video>
+    <!-- 1. 1분 숏폼 영상 & 오늘의 레시피 -->
+    <section id="shorts">
+      <div class="sec-head">
+        <div class="sec-kicker">TODAY'S 1-MINUTE RECIPE</div>
+        <h2 class="sec-title">오늘의 1분 뚝딱 레시피: 아보카도 연어 포케</h2>
+        <p class="sec-desc">출근 전이나 점심시간, 불을 쓰지 않고 5분 만에 완성하는 직장인 베스트 다이어트 메뉴입니다.</p>
       </div>
 
-      <div>
-        <div class="card">
-          <h3>오늘의 메뉴: 아보카도 연어 포케 (5분 컷)</h3>
-          <p style="color:#475569; font-size:15px;">불을 사용하지 않고 현미밥 위에 신선한 생연어, 아보카도, 오이를 올려 5분 만에 완성하는 고단백·저혈당 직장인 다이어트 식단입니다. 식품의약품안전처 식품영양성분 데이터베이스로 수치를 교차 검증했습니다.</p>
-          <div class="macro-grid">
-            <div class="macro-box"><strong>465</strong><span>총 열량 (kcal)</span></div>
-            <div class="macro-box"><strong>28g</strong><span>단백질</span></div>
-            <div class="macro-box"><strong>42g</strong><span>탄수화물</span></div>
-            <div class="macro-box"><strong>20g</strong><span>건강한 지방</span></div>
+      <div class="shorts-grid">
+        <div class="phone-frame">
+          <video controls autoplay muted loop playsinline poster="images/scene4_poke.jpg">
+            <source src="video/diet_shorts_1min.webm" type="video/webm" />
+            브라우저가 비디오 재생을 지원하지 않습니다.
+          </video>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>
+              <span>영양 성분 요약 (1인분 기준)</span>
+              <span style="font-size:12px; color:#059669; font-weight:700;">식약처 DB 기준</span>
+            </h3>
+            <div class="macro-grid">
+              <div class="macro-item"><strong>465</strong><span>총 열량 (kcal)</span></div>
+              <div class="macro-item"><strong>28g</strong><span>단백질</span></div>
+              <div class="macro-item"><strong>42g</strong><span>탄수화물</span></div>
+              <div class="macro-item"><strong>20g</strong><span>건강한 지방</span></div>
+            </div>
+
+            <h3 style="margin-top:8px;">
+              <span>준비 재료 체크리스트</span>
+              <span id="checkCount" style="font-size:13px; color:#059669;">0 / 6 준비 완료</span>
+            </h3>
+            <ul class="checklist" id="ingredientList">
+              <li><label><input type="checkbox" /><span>즉석 현미밥 130g (2/3공기)</span></label></li>
+              <li><label><input type="checkbox" /><span>손질 생연어 큐브 80g</span></label></li>
+              <li><label><input type="checkbox" /><span>숙성 아보카도 1/2개 (50g)</span></label></li>
+              <li><label><input type="checkbox" /><span>슬라이스 오이·채소 50g</span></label></li>
+              <li><label><input type="checkbox" /><span>저당 간장·와사비 드레싱 15g</span></label></li>
+              <li><label><input type="checkbox" /><span>김가루 · 통깨 약간</span></label></li>
+            </ul>
+
+            <h3><span>초간단 3단계 조리법 (화기 불필요)</span></h3>
+            <ul class="steps-list">
+              <li><span class="step-num">1</span><div><strong>베이스 담기:</strong> 그릇이나 도시락 통에 데운 현미밥 130g을 넓게 깔아 한 김 식혀줍니다.</div></li>
+              <li><span class="step-num">2</span><div><strong>토핑 올리기:</strong> 큐브 형태로 썰린 생연어, 슬라이스한 아보카도와 오이를 밥 위에 보기 좋게 올립니다.</div></li>
+              <li><span class="step-num">3</span><div><strong>드레싱 마무리:</strong> 저당 간장 드레싱 1스푼과 김가루·통깨를 뿌리면 5분 만에 완성!</div></li>
+            </ul>
           </div>
-          <ul class="clean-list">
-            <li><strong>재료 구성:</strong> 현미밥 130g, 생연어 큐브 80g, 숙성 아보카도 50g, 오이·채소 50g, 저당 간장 드레싱 15g</li>
-            <li><strong>조리 시간:</strong> 약 5분 (전자레인지/화기 불필요, 도시락 팩 그대로 플레이팅 가능)</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>핵심 활용 AI 도구 (Gemini 단일 통합 워크플로우)</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>제작 영역</th>
-                <th>활용 AI 도구</th>
-                <th>사용 목적</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>기획 및 대본</td>
-                <td><strong>Gemini (텍스트 생성)</strong></td>
-                <td>직장인 맞춤 식단 아이디어 도출, 60초 숏폼 대본 및 5단계 스토리보드 구성</td>
-              </tr>
-              <tr>
-                <td>시각 소스 생성</td>
-                <td><strong>Gemini (이미지 생성)</strong></td>
-                <td>9:16 세로형 실사 장면(직장인, AI 영양사, 조리컷, 완성 포케 볼) 생성 및 레퍼런스 일관성 유지</td>
-              </tr>
-              <tr>
-                <td>영상·웹 구현</td>
-                <td><strong>Gemini (코드 실행 및 웹 생성)</strong></td>
-                <td>9:16 경량 숏폼 영상(.webm) 렌더링, 반응형 HTML5 포트폴리오 및 GitHub Pages 배포 패키지 구축</td>
-              </tr>
-              <tr>
-                <td>품질 검토·보정</td>
-                <td><strong>Gemini (멀티모달 분석)</strong></td>
-                <td>생성 이미지의 구도·조명 일관성 점검 및 프롬프트 반복 개선(Iterative Refinement)</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 2. 장면별 시각 소스 갤러리 -->
-    <h2 class="section-title">장면별 시각 소스 (Storyboard Visuals)</h2>
-    <p class="section-desc">Scene 1부터 Scene 4까지의 핵심 프레임을 9:16 비율로 구성했습니다.</p>
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <img src="images/scene1_office.jpg" alt="Scene 1 직장인 오프닝" />
-        <div class="gallery-cap"><strong>Scene 1 (0~5초)</strong>편의점 도시락에 지친 직장인 공감 Hook</div>
+    <!-- 2. AI 영양사 10초 맞춤 식단 추천기 -->
+    <section id="recommender">
+      <div class="sec-head">
+        <div class="sec-kicker">AI NUTRITIONIST RECOMMENDER</div>
+        <h2 class="sec-title">내 상황에 딱 맞는 AI 10초 식단 추천기</h2>
+        <p class="sec-desc">오늘의 다이어트 목표와 식사 상황을 선택하면 AI 영양사가 최적의 5분 컷 식단을 추천해 드립니다.</p>
       </div>
-      <div class="gallery-item">
-        <img src="images/scene2_nutritionist.jpg" alt="Scene 2 AI 영양사 등장" />
-        <div class="gallery-cap"><strong>Scene 2 (5~15초)</strong>신뢰감 있는 AI 가상 영양사 솔루션 제시</div>
+
+      <div class="recommender-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div class="opt-group">
+            <span class="opt-label">1. 다이어트 목표</span>
+            <div class="chip-row" data-group="goal">
+              <button class="chip active" data-val="fatloss">체지방 감량</button>
+              <button class="chip" data-val="protein">근육 유지·고단백</button>
+              <button class="chip" data-val="sugar">혈당 관리·식곤증 예방</button>
+            </div>
+          </div>
+
+          <div class="opt-group">
+            <span class="opt-label">2. 오늘의 식사 상황</span>
+            <div class="chip-row" data-group="place">
+              <button class="chip active" data-val="home">집에서 5분 뚝딱</button>
+              <button class="chip" data-val="cvs">사무실 편의점 조합</button>
+              <button class="chip" data-val="night">야근 후 가벼운 한 끼</button>
+            </div>
+          </div>
+
+          <div class="opt-group" style="margin-bottom:24px;">
+            <span class="opt-label">3. 허용 준비 시간</span>
+            <div class="chip-row" data-group="time">
+              <button class="chip" data-val="1min">1분 컷</button>
+              <button class="chip" data-val="3min">3분 컷</button>
+              <button class="chip active" data-val="5min">5분 컷</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" id="btnRecommend">AI 맞춤 식단 추천받기</button>
+        </div>
+
+        <div class="rec-result" id="recResult">
+          <div>
+            <span class="rec-badge" id="recTag">체지방 감량 · 5분 컷</span>
+            <div class="rec-menu-title" id="recTitle">아보카도 연어 포케</div>
+            <p style="font-size:14px; color:#475569; margin-bottom:16px;" id="recDesc">불포화지방산과 고단백 연어, 복합탄수화물 현미밥의 황금 비율로 오후까지 든든한 포만감을 유지합니다.</p>
+            <div class="macro-grid" style="margin:12px 0;">
+              <div class="macro-item"><strong id="recKcal">465</strong><span>kcal</span></div>
+              <div class="macro-item"><strong id="recPro">28g</strong><span>단백질</span></div>
+              <div class="macro-item"><strong id="recCarb">42g</strong><span>탄수화물</span></div>
+              <div class="macro-item"><strong id="recFat">20g</strong><span>지방</span></div>
+            </div>
+            <p style="font-size:14px; color:#1e293b;" id="recRecipe"><strong>초간단 방법:</strong> 현미밥 130g 위에 생연어 80g, 아보카도 50g, 오이 50g을 올리고 저당 간장 드레싱을 곁들입니다.</p>
+          </div>
+          <div class="rec-tip" id="recTip">
+            <strong>AI 영양사 한 줄 팁:</strong> 아보카도의 식이섬유와 건강한 지방이 탄수화물 흡수 속도를 늦춰 점심 후 식곤증을 크게 줄여줍니다.
+          </div>
+        </div>
       </div>
-      <div class="gallery-item">
-        <img src="images/scene3_prep.jpg" alt="Scene 3 아보카도 연어 포케 조리" />
-        <div class="gallery-cap"><strong>Scene 3 (15~35초)</strong>신선한 식재료 플레이팅 시연</div>
+    </section>
+
+    <!-- 3. 직장인 일일 칼로리 & 단백질 계산기 -->
+    <section id="calculator">
+      <div class="sec-head">
+        <div class="sec-kicker">DAILY NUTRITION CALCULATOR</div>
+        <h2 class="sec-title">직장인 일일 다이어트 칼로리 &amp; 단백질 계산기</h2>
+        <p class="sec-desc">내 신체 정보에 맞춰 하루 감량 목표 칼로리와 권장 단백질량을 바로 확인해 보세요.</p>
       </div>
-      <div class="gallery-item">
-        <img src="images/scene4_poke.jpg" alt="Scene 4 완성컷 및 영양 정보" />
-        <div class="gallery-cap"><strong>Scene 4 (35~50초)</strong>465kcal·단백질 28g 영양 밸런스 안내</div>
+
+      <div class="card">
+        <div class="calc-grid">
+          <div>
+            <div class="form-row">
+              <div class="field">
+                <label for="gender">성별</label>
+                <select id="gender">
+                  <option value="female">여성</option>
+                  <option value="male">남성</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="age">나이 (세)</label>
+                <input type="number" id="age" value="29" min="15" max="80" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="height">키 (cm)</label>
+                <input type="number" id="height" value="165" min="130" max="210" />
+              </div>
+              <div class="field">
+                <label for="weight">현재 체중 (kg)</label>
+                <input type="number" id="weight" value="60" min="35" max="150" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:16px;">
+              <label for="activity">평소 활동량</label>
+              <select id="activity">
+                <option value="1.2">사무직 · 좌식 생활 위주 (운동 거의 없음)</option>
+                <option value="1.375" selected>사무직 · 주 1~3회 가벼운 운동</option>
+                <option value="1.55">활동적 · 주 3~5회 규칙적 운동</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" id="btnCalc">내 목표 칼로리 계산하기</button>
+          </div>
+
+          <div class="calc-output">
+            <div class="calc-box highlight">
+              <strong id="outTarget">1,540 kcal</strong>
+              <span>다이어트 일일 권장 열량</span>
+            </div>
+            <div class="calc-box highlight">
+              <strong id="outProtein">84 g</strong>
+              <span>하루 권장 단백질량</span>
+            </div>
+            <div class="calc-box">
+              <strong id="outBmr">1,346 kcal</strong>
+              <span>기초대사량 (BMR)</span>
+            </div>
+            <div class="calc-box">
+              <strong id="outMeal">510 kcal</strong>
+              <span>점심 한 끼 적정 열량</span>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 3. 학기말 최종 보고서 전문 -->
-    <h2 class="section-title">학기말 제작 과정 최종 보고서</h2>
-    <p class="section-desc">기획부터 프롬프트 설계, 문제 해결, 최종 배포까지의 전 과정을 정리했습니다.</p>
+    <!-- 4. 주간 직장인 5분 컷 식단표 -->
+    <section id="weekly">
+      <div class="sec-head">
+        <div class="sec-kicker">WEEKLY 5-MINUTE PLAN</div>
+        <h2 class="sec-title">직장인 월~금 5분 컷 다이어트 식단표</h2>
+        <p class="sec-desc">요일별 탭을 눌러 평일 내내 질리지 않고 따라 할 수 있는 초간단 식단을 확인하세요.</p>
+      </div>
 
-    <div class="card">
-      <h3>1. 콘텐츠 제작 방향 및 주요 기획 내용</h3>
-      <p style="color:#334155; font-size:15px; margin-bottom:14px;">바쁜 일상 속 식단 관리에 어려움을 겪는 2030 직장인을 대상으로, 불 없이 5분 만에 완성하는 건강한 다이어트 식단 정보를 1분 이내 세로형 숏폼(9:16)으로 제작했습니다. AI 가상 영양사를 화자로 도입해 신뢰감과 친근함을 높이고, 최종 결과물을 개인 도메인(www.mrmarketing.co.kr)에 웹 형태로 배포해 접근성을 극대화했습니다.</p>
-      <table>
-        <thead>
-          <tr><th>장면</th><th>시간</th><th>주요 대사 및 내레이션</th><th>시각적 연출 요소</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Scene 1</td><td>0~5초</td><td>"오늘도 편의점 도시락으로 점심 때우셨나요?"</td><td>어두운 사무실, 지친 직장인과 편의점 도시락</td></tr>
-          <tr><td>Scene 2</td><td>5~15초</td><td>"안녕하세요, AI 영양사입니다! 바쁜 직장인을 위한 5분 컷 다이어트 식단!"</td><td>밝은 스튜디오 주방, AI 영양사 정면 대화</td></tr>
-          <tr><td>Scene 3</td><td>15~35초</td><td>"현미밥 위에 신선한 연어, 아보카도, 오이만 올리면 끝입니다."</td><td>나무 그릇에 재료가 담기는 클로즈업 연출</td></tr>
-          <tr><td>Scene 4</td><td>35~50초</td><td>"총 465kcal, 단백질 28g! 혈당 스파이크 걱정 없는 완벽한 한 끼!"</td><td>아침 햇살 아래 완성 요리 + 영양 성분 인포그래픽</td></tr>
-          <tr><td>Scene 5</td><td>50~60초</td><td>"내일은 닭가슴살 샌드위치로 만나요! 구독하고 식단 받아보세요."</td><td>다음 메뉴 예고 및 도메인(mrmarketing.co.kr) 안내</td></tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="day-tabs" id="dayTabs">
+        <button class="day-tab active" data-day="mon">월요일</button>
+        <button class="day-tab" data-day="tue">화요일</button>
+        <button class="day-tab" data-day="wed">수요일</button>
+        <button class="day-tab" data-day="thu">목요일</button>
+        <button class="day-tab" data-day="fri">금요일</button>
+      </div>
 
-    <div class="card">
-      <h3>2. 실제 제작 과정과 프롬프트 활용 사례 (Gemini)</h3>
-      <p style="font-weight:700; margin-top:8px;">① 대본 및 스토리보드 기획 프롬프트</p>
-      <div class="prompt-box">너는 10년 경력의 임상영양사이자 숏폼 콘텐츠 기획자야. 바쁜 2030 직장인이 불 없이 5분 안에 만들 수 있는 '아보카도 연어 포케' 다이어트 식단을 기획해 줘. 1분 분량 유튜브 쇼츠 대본을 Scene 1~5 표로 정리하고, 초반 5초는 공감을 유발하는 질문으로 시작해 줘.</div>
+      <div class="week-panel" id="weekPanel"></div>
+    </section>
 
-      <p style="font-weight:700;">② 완성 요리 메인 이미지 생성 프롬프트 (9:16)</p>
-      <div class="prompt-box">Photorealistic close-up macro food photography of a fresh avocado and salmon poke bowl in a rustic wooden bowl, topped with sliced ripe avocado, fresh orange salmon cubes, brown rice, crisp cucumber slices, and sesame seeds, set on a clean bright kitchen table with warm morning sunlight casting soft shadows, vibrant fresh colors, appetizing glossy texture, cinematic lighting.</div>
+    <!-- 5. 1분 레시피 4컷 가이드 -->
+    <section>
+      <div class="sec-head">
+        <div class="sec-kicker">VISUAL STORY GUIDE</div>
+        <h2 class="sec-title">한눈에 보는 1분 뚝딱 식단 가이드</h2>
+        <p class="sec-desc">편의점 도시락 대신 5분 투자로 바꾸는 직장인의 건강한 점심 루틴입니다.</p>
+      </div>
 
-      <p style="font-weight:700;">③ 시각적 일관성 유지를 위한 레퍼런스 연동 프롬프트 (Scene 3)</p>
-      <div class="prompt-box">Maintaining the same rustic wooden bowl, clean bright kitchen table, and warm morning sunlight as the reference image: dynamic overhead close-up food photography of fresh salmon cubes and ripe green avocado slices being placed with wooden chopsticks onto brown rice inside the wooden bowl.</div>
-    </div>
+      <div class="story-grid">
+        <div class="story-card">
+          <img src="images/scene1_office.jpg" alt="편의점 도시락에 지친 직장인" />
+          <div class="story-body">
+            <div class="story-step">STEP 01</div>
+            <h4>편의점 도시락 탈출</h4>
+            <p>나트륨과 정제 탄수화물 위주의 점심은 오후 피로와 체지방 증가의 원인입니다.</p>
+          </div>
+        </div>
+        <div class="story-card">
+          <img src="images/scene2_nutritionist.jpg" alt="AI 영양사 추천" />
+          <div class="story-body">
+            <div class="story-step">STEP 02</div>
+            <h4>AI 영양사의 5분 솔루션</h4>
+            <p>불 없이 조리 시간 5분 이내, 단백질 25g 이상을 채우는 직장인 맞춤 식단을 제안합니다.</p>
+          </div>
+        </div>
+        <div class="story-card">
+          <img src="images/scene3_prep.jpg" alt="아보카도 연어 포케 플레이팅" />
+          <div class="story-body">
+            <div class="story-step">STEP 03</div>
+            <h4>신선한 재료 뚝딱 조합</h4>
+            <p>현미밥 위에 생연어 큐브, 숙성 아보카도, 아삭한 오이를 올리고 저당 소스로 마무리합니다.</p>
+          </div>
+        </div>
+        <div class="story-card">
+          <img src="images/scene4_poke.jpg" alt="완성된 아보카도 연어 포케" />
+          <div class="story-body">
+            <div class="story-step">STEP 04</div>
+            <h4>465kcal 완벽한 한 끼</h4>
+            <p>단백질 28g과 건강한 지방이 포만감을 오래 유지해 야식과 간식 유혹을 줄여줍니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="card">
-      <h3>3. 문제 발생 사례 및 해결·수정 과정</h3>
-      <ul class="clean-list">
-        <li><strong>문제 1 — 영양 성분 할루시네이션(환각 현상):</strong> AI 초안에서 포케 볼 열량을 실제 재료 중량과 맞지 않는 320kcal로 제시함.<br>
-        <strong>해결:</strong> AI 초안을 그대로 쓰지 않고 식품의약품안전처 식품영양성분 DB를 기준으로 재료별 중량을 직접 교차 검증해 <strong>465kcal / 단백질 28g</strong>으로 최종 수정함.</li>
-        <li><strong>문제 2 — 타 플랫폼 파라미터 충돌 및 장면 일관성 저하:</strong> 1차 기획안에 작성했던 Midjourney 전용 명령어(--ar 9:16 --v 6.0)가 Gemini 이미지 생성 환경과 맞지 않았으며, 조리컷과 완성컷의 그릇·조명이 달라짐.<br>
-        <strong>해결:</strong> 불필요한 외부 파라미터를 제거하고 Gemini 전용 9:16 비율 옵션을 적용했으며, 완성도 높은 Scene 4 이미지를 레퍼런스로 고정해 Scene 3의 그릇·배경·조명 톤을 완벽히 통일함.</li>
-        <li><strong>문제 3 — 영상 렌더링 시 이모지 깨짐 및 GitHub 업로드 용량 제한:</strong> 초기 영상 제작 시 폰트 미지원 이모지가 깨져 출력되었고, 고화질 MP4 파일은 GitHub 웹 업로드 한도(25MB)를 초과할 우려가 있었음.<br>
-        <strong>해결:</strong> 이모지를 깔끔한 텍스트 배지로 교체하고, VP8 코덱 기반 WebM 포맷(540x960, 15fps)으로 경량화하여 <strong>약 1MB 미만</strong>의 고화질 웹 최적화 영상으로 완성함.</li>
-      </ul>
-    </div>
   </main>
 
   <footer>
-    &copy; 2026 정원준 · 열린사이버대학교 인공지능융합학과 [AI콘텐츠창작실습] 학기말 최종 결과물 · www.mrmarketing.co.kr
+    <strong>AI가 알려주는 직장인 맞춤 1분 뚝딱 다이어트 식단</strong><br />
+    &copy; 2026 1분 뚝딱 다이어트 식단 · www.mrmarketing.co.kr · 본 식단의 영양 정보는 식품의약품안전처 식품영양성분 데이터베이스를 참고하여 구성되었습니다.
   </footer>
+
+  <script>
+    // 1. Ingredient Checklist Counter
+    const checkboxes = document.querySelectorAll('#ingredientList input[type="checkbox"]');
+    const checkCount = document.getElementById('checkCount');
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checked = document.querySelectorAll('#ingredientList input[type="checkbox"]:checked').length;
+        checkCount.textContent = `${checked} / ${checkboxes.length} 준비 완료`;
+      });
+    });
+
+    // 2. AI Diet Recommender Logic
+    const state = { goal: 'fatloss', place: 'home', time: '5min' };
+    document.querySelectorAll('.chip-row').forEach(row => {
+      const group = row.dataset.group;
+      row.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          row.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[group] = btn.dataset.val;
+        });
+      });
+    });
+
+    const MENU_DB = {
+      'fatloss-home': {
+        tag: '체지방 감량 · 집에서 5분 컷',
+        title: '아보카도 연어 포케',
+        desc: '불포화지방산과 고단백 연어, 현미밥의 황금 비율로 오후까지 든든한 포만감을 유지합니다.',
+        kcal: '465', pro: '28g', carb: '42g', fat: '20g',
+        recipe: '현미밥 130g 위에 생연어 80g, 아보카도 50g, 오이 50g을 올리고 저당 간장 드레싱을 곁들입니다.',
+        tip: '아보카도의 식이섬유와 건강한 지방이 탄수화물 흡수 속도를 늦춰 점심 후 식곤증을 줄여줍니다.'
+      },
+      'fatloss-cvs': {
+        tag: '체지방 감량 · 사무실 편의점 1분 조합',
+        title: '편의점 닭가슴살 샐러드 + 구운 계란 2알',
+        desc: '편의점에서 바로 집어 1분 만에 세팅하는 저칼로리·고포만감 사무실 점심 조합입니다.',
+        kcal: '360', pro: '35g', carb: '22g', fat: '12g',
+        recipe: '닭가슴살 샐러드 팩에 구운 계란 2알을 으깨 넣고, 동봉된 오리엔탈 드레싱은 절반만 뿌려 섞습니다.',
+        tip: '드레싱을 절반만 사용해도 나트륨과 당류를 약 90kcal 이상 줄일 수 있습니다.'
+      },
+      'fatloss-night': {
+        tag: '체지방 감량 · 야근 후 가벼운 한 끼',
+        title: '순두부 간장 계란 컵',
+        desc: '늦은 퇴근 후 위에 부담을 주지 않으면서 단백질만 깔끔하게 채우는 초저칼로리 야식 대안입니다.',
+        kcal: '245', pro: '21g', carb: '14g', fat: '11g',
+        recipe: '전자레인지용 그릇에 순두부 1/2모와 계란 1알을 넣고 2분 돌린 뒤 저염 간장 1티스푼과 참기름을 살짝 두릅니다.',
+        tip: '취침 2시간 전 가볍게 먹어도 혈당 상승이 적어 다음 날 붓기 걱정이 없습니다.'
+      },
+      'protein-home': {
+        tag: '근육 유지·고단백 · 5분 컷',
+        title: '닭가슴살 통밀 에그 샌드위치',
+        desc: '운동하는 직장인을 위해 단백질 34g을 한 번에 채우는 고단백 통밀 샌드위치입니다.',
+        kcal: '410', pro: '34g', carb: '38g', fat: '11g',
+        recipe: '통밀 식빵 2장 사이에 슬라이스 닭가슴살 100g, 삶은 계란 1개, 양상추, 토마토, 홀그레인 머스터드를 넣어 반으로 자릅니다.',
+        tip: '마요네즈 대신 그릭요거트 1스푼과 홀그레인 머스터드를 섞어 바르면 지방은 낮추고 풍미는 살릴 수 있습니다.'
+      },
+      'protein-cvs': {
+        tag: '근육 유지·고단백 · 편의점 1분 조합',
+        title: '훈제 닭가슴살 + 무가당 두유 + 컵 바나나',
+        desc: '헬스장 가기 전후 1분 만에 단백질 36g과 에너지원 탄수화물을 동시에 보충합니다.',
+        kcal: '390', pro: '36g', carb: '40g', fat: '8g',
+        recipe: '훈제 닭가슴살 1팩을 30초 데운 뒤 무가당 두유 1팩, 바나나 1개와 함께 섭취합니다.',
+        tip: '퇴근 후 운동 예정이라면 운동 1시간 전 바나나로 에너지를 채워주면 근손실 예방에 좋습니다.'
+      },
+      'protein-night': {
+        tag: '근육 유지·고단백 · 야근 후 3분 컷',
+        title: '그릭요거트 프로틴 베리 볼',
+        desc: '야근 후 단 음식이 당길 때 죄책감 없이 즐기는 고단백 디저트형 식사입니다.',
+        kcal: '320', pro: '29g', carb: '28g', fat: '9g',
+        recipe: '무가당 그릭요거트 150g에 단백질 파우더 1/2스쿱, 냉동 블루베리 한 줌, 아몬드 7알을 섞어 먹습니다.',
+        tip: '카제인 성분이 풍부한 그릭요거트는 수면 중 근육 회복을 돕는 데 효과적입니다.'
+      },
+      'sugar-home': {
+        tag: '혈당 관리·식곤증 예방 · 5분 컷',
+        title: '두부면 바질 올리브 파스타',
+        desc: '밀가루 면 대신 두부면을 사용해 점심 식사 후 졸음이 쏟아지는 혈당 스파이크를 원천 차단합니다.',
+        kcal: '395', pro: '26g', carb: '18g', fat: '24g',
+        recipe: '두부면 1팩의 물기를 빼고 바질페스토 1.5스푼, 방울토마토 6알, 올리브유 1티스푼, 닭가슴살 50g을 버무립니다.',
+        tip: '식사 전 방울토마토나 채소를 먼저 3입 먹으면 혈당 상승 곡선이 훨씬 완만해집니다.'
+      },
+      'sugar-cvs': {
+        tag: '혈당 관리·식곤증 예방 · 편의점 3분 조합',
+        title: '편의점 두부텐더 샐러드 + 아메리카노',
+        desc: '정제 탄수화물을 최소화해 오후 회의 시간 집중력을 끝까지 지켜주는 깔끔한 조합입니다.',
+        kcal: '335', pro: '24g', carb: '20g', fat: '16g',
+        recipe: '양상추 샐러드 팩에 편의점 두부텐더 또는 닭가슴살 바를 얹어 발사믹 드레싱과 함께 섭취합니다.',
+        tip: '식후 10분 가볍게 사무실 주변을 산책하면 식후 혈당 관리 효과가 배가됩니다.'
+      },
+      'sugar-night': {
+        tag: '혈당 관리·식곤증 예방 · 야근 후 3분 컷',
+        title: '참치 아보카도 깻잎 쌈밥 (저탄수)',
+        desc: '밥 양을 절반 이하로 줄이고 참치·아보카도·깻잎으로 포만감을 극대화한 저혈당 저녁입니다.',
+        kcal: '350', pro: '27g', carb: '21g', fat: '17g',
+        recipe: '기름을 뺀 라이트 참치 1캔과 으깬 아보카도 1/2개, 현미밥 2스푼을 깻잎에 싸서 먹습니다.',
+        tip: '참치 캔 기름을 키친타월로 꼭 짜내면 불필요한 칼로리를 100kcal 가까이 줄일 수 있습니다.'
+      }
+    };
+
+    function updateRecommendation() {
+      const key = `${state.goal}-${state.place}`;
+      const item = MENU_DB[key] || MENU_DB['fatloss-home'];
+      const timeLabel = state.time === '1min' ? '1분 컷' : state.time === '3min' ? '3분 컷' : '5분 컷';
+      document.getElementById('recTag').textContent = `${item.tag.split('·')[0].trim()} · ${timeLabel} 추천`;
+      document.getElementById('recTitle').textContent = item.title;
+      document.getElementById('recDesc').textContent = item.desc;
+      document.getElementById('recKcal').textContent = item.kcal;
+      document.getElementById('recPro').textContent = item.pro;
+      document.getElementById('recCarb').textContent = item.carb;
+      document.getElementById('recFat').textContent = item.fat;
+      document.getElementById('recRecipe').innerHTML = `<strong>초간단 방법:</strong> ${item.recipe}`;
+      document.getElementById('recTip').innerHTML = `<strong>AI 영양사 한 줄 팁:</strong> ${item.tip}`;
+    }
+    document.getElementById('btnRecommend').addEventListener('click', updateRecommendation);
+
+    // 3. Calorie & Protein Calculator (Mifflin-St Jeor)
+    function calculateNutrition() {
+      const gender = document.getElementById('gender').value;
+      const age = parseFloat(document.getElementById('age').value) || 29;
+      const height = parseFloat(document.getElementById('height').value) || 165;
+      const weight = parseFloat(document.getElementById('weight').value) || 60;
+      const act = parseFloat(document.getElementById('activity').value) || 1.375;
+
+      const bmr = gender === 'male'
+        ? (10 * weight + 6.25 * height - 5 * age + 5)
+        : (10 * weight + 6.25 * height - 5 * age - 161);
+      const tdee = bmr * act;
+      const target = Math.max(1200, Math.round((tdee - 350) / 10) * 10);
+      const protein = Math.round(weight * 1.4);
+      const lunch = Math.round((target * 0.35) / 10) * 10;
+
+      document.getElementById('outBmr').textContent = `${Math.round(bmr).toLocaleString()} kcal`;
+      document.getElementById('outTarget').textContent = `${target.toLocaleString()} kcal`;
+      document.getElementById('outProtein').textContent = `${protein} g`;
+      document.getElementById('outMeal').textContent = `${lunch.toLocaleString()} kcal`;
+    }
+    document.getElementById('btnCalc').addEventListener('click', calculateNutrition);
+    calculateNutrition();
+
+    // 4. Weekly 5-Minute Plan Tabs
+    const WEEKLY_DATA = {
+      mon: [
+        { time: '아침 (2분 컷)', title: '그릭요거트 & 삶은 계란', desc: '무가당 그릭요거트 100g + 삶은 계란 1개 + 아몬드 5알', meta: '290 kcal · 단백질 19g' },
+        { time: '점심 (5분 컷 · 메인)', title: '아보카도 연어 포케', desc: '현미밥 130g + 생연어 80g + 아보카도 50g + 오이 + 저당 간장', meta: '465 kcal · 단백질 28g' },
+        { time: '저녁 (3분 컷)', title: '닭가슴살 샐러드 & 방울토마토', desc: '허브 닭가슴살 100g + 믹스 샐러드 + 발사믹 드레싱 1스푼', meta: '310 kcal · 단백질 27g' }
+      ],
+      tue: [
+        { time: '아침 (1분 컷)', title: '단백질 쉐이크 & 바나나 1/2개', desc: '출근길 간편하게 챙기는 무가당 두유 프로틴 조합', meta: '260 kcal · 단백질 24g' },
+        { time: '점심 (5분 컷 · 메인)', title: '닭가슴살 통밀 에그 샌드위치', desc: '통밀빵 2장 + 슬라이스 닭가슴살 100g + 계란 1개 + 양상추', meta: '410 kcal · 단백질 34g' },
+        { time: '저녁 (3분 컷)', title: '순두부 간장 계란 컵', desc: '순두부 1/2모 + 계란 1알 전자레인지 2분 조리 + 김가루', meta: '245 kcal · 단백질 21g' }
+      ],
+      wed: [
+        { time: '아침 (2분 컷)', title: '오버나이트 오트밀 컵', desc: '전날 밤 오트밀 30g + 아몬드브리즈 + 블루베리 냉장 보관', meta: '275 kcal · 단백질 12g' },
+        { time: '점심 (5분 컷 · 메인)', title: '두부면 바질 샐러드 파스타', desc: '두부면 1팩 + 바질페스토 1.5스푼 + 방울토마토 + 닭가슴살 50g', meta: '395 kcal · 단백질 26g' },
+        { time: '저녁 (3분 컷)', title: '편의점 훈제란 2알 & 구운 두부', desc: '가벼운 식물성·동물성 단백질 밸런스 저녁', meta: '280 kcal · 단백질 24g' }
+      ],
+      thu: [
+        { time: '아침 (1분 컷)', title: '사과 1/2개 & 땅콩버터 1스푼', desc: '무설탕 100% 땅콩버터로 혈당 안정과 아침 포만감 확보', meta: '250 kcal · 단백질 7g' },
+        { time: '점심 (5분 컷 · 메인)', title: '참치 아보카도 키토 쌈밥', desc: '기름 뺀 참치 1캔 + 아보카도 1/2개 + 현미밥 100g + 깻잎', meta: '430 kcal · 단백질 29g' },
+        { time: '저녁 (3분 컷)', title: '그릭요거트 베리 프로틴 볼', desc: '무가당 그릭요거트 150g + 냉동 베리 + 견과류 한 줌', meta: '320 kcal · 단백질 26g' }
+      ],
+      fri: [
+        { time: '아침 (2분 컷)', title: '고구마 1개 & 저지방 우유', desc: '전자레인지 군고구마 120g + 저지방 우유 200ml', meta: '285 kcal · 단백질 10g' },
+        { time: '점심 (5분 컷 · 메인)', title: '편의점 닭가슴살 샐러드 랩', desc: '통밀 또띠아 1장 + 훈제 닭가슴살 100g + 샐러드 + 스리라차', meta: '420 kcal · 단백질 32g' },
+        { time: '저녁 (5분 컷)', title: '연어 오이 롤 & 미소된장국', desc: '회식 없는 금요일 저녁, 가볍고 깔끔한 저탄수 마무리', meta: '340 kcal · 단백질 25g' }
+      ]
+    };
+
+    function renderWeek(day) {
+      const panel = document.getElementById('weekPanel');
+      panel.innerHTML = WEEKLY_DATA[day].map(m => `
+        <div class="meal-card">
+          <div class="meal-time">${m.time}</div>
+          <h4>${m.title}</h4>
+          <p>${m.desc}</p>
+          <span class="meal-meta">${m.meta}</span>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.day-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderWeek(tab.dataset.day);
+      });
+    });
+    renderWeek('mon');
+  </script>
 </body>
 </html>
